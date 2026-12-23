@@ -4,34 +4,46 @@ const nav = document.querySelector('#navigation');
 menu.addEventListener('click', () => menu.setAttribute('aria-expanded', String(nav.classList.toggle('open'))));
 nav.querySelectorAll('a').forEach(link => link.addEventListener('click', () => { nav.classList.remove('open'); menu.setAttribute('aria-expanded','false'); }));
 const slides = [
- {title:'Growing possibilities. Building futures.',desc:'Creating opportunities across agriculture, infrastructure, trade and commerce through Nigerian enterprise and international partnerships.',img:'assets/IMG-20261221-WA0115.jpg',alt:'Tractor operating on agricultural land',caption:'Agriculture & agribusiness',link:'#businesses',cta:'Explore our businesses'},
- {title:'Connecting businesses. Delivering value.',desc:'Goods sourcing, equipment procurement, transportation and logistics for businesses and institutions.',img:'assets/image4.jpg',alt:'Truck transporting a shipping container',caption:'Procurement & logistics',link:'procurement-logistics.html',cta:'Explore procurement services'},
- {title:'Building infrastructure. Supporting commerce.',desc:'Civil works, water resources, procurement, transportation and international business engagement.',img:'assets/image5.jpg',alt:'Construction site from company profile',caption:'Construction & commercial services',link:'#businesses',cta:'Explore our businesses'}
+ {title:'Growing possibilities. Building futures.',desc:'Creating opportunities across agriculture, infrastructure, trade and commerce through Nigerian enterprise and international partnerships.',caption:'Agriculture & agribusiness',link:'#businesses',cta:'Explore our businesses'},
+ {title:'Cultivating a stronger future.',desc:'Agricultural production, modern farming practices, agro-inputs and practical solutions that support growth.',caption:'Farm mechanisation',link:'agriculture-agro-inputs.html',cta:'Explore agriculture'},
+ {title:'Building partnerships. Creating value.',desc:'Connecting businesses and institutions through trade, market development and international collaboration.',caption:'Agricultural collaboration',link:'trade-consultancy.html',cta:'Explore consultancy'}
 ];
-let current=0;
-function showSlide(i, animate=false){
- current=(i+slides.length)%slides.length;
- const s=slides[current];
- document.querySelector('#hero-title').textContent=s.title;
- document.querySelector('#hero-desc').textContent=s.desc;
- const image=document.querySelector('#hero-img');image.src=s.img;image.alt=s.alt;
- document.querySelector('#hero-caption').textContent=s.caption;
- const cta=document.querySelector('#hero-link');cta.href=s.link;cta.textContent=s.cta;
- document.querySelector('#slide-count').textContent='0'+(current+1)+' / 03';
- document.querySelectorAll('[data-slide]').forEach((btn,index)=>{btn.classList.toggle('active',index===current);btn.setAttribute('aria-pressed',String(index===current));});
- if (animate && !reducedMotion.matches && typeof image.animate==='function') {
-  // Cancel previous animations if the visitor quickly selects another slide.
-  [image, ...document.querySelectorAll('#hero-title,#hero-desc,#hero-caption')].forEach(el => el.getAnimations().forEach(a=>a.cancel()));
-  image.animate([{opacity:0.55,transform:'scale(1.025)'},{opacity:1,transform:'scale(1)'}],{duration:650,easing:'ease-out'});
-  document.querySelectorAll('#hero-title,#hero-desc,#hero-caption').forEach(el=>el.animate([{opacity:0.45,transform:'translateY(7px)'},{opacity:1,transform:'translateY(0)'}],{duration:420,easing:'ease-out'}));
- }
-
-}
-// Automatic rotation is slow, pauses when the hero is not visible, and can be stopped.
-const reducedMotion=window.matchMedia('(prefers-reduced-motion: reduce)');
 const hero=document.querySelector('.hero');
+const frames=[...hero.querySelectorAll('.hero-frame')];
+const tabs=[...hero.querySelectorAll('[data-slide]')];
+const title=document.querySelector('#hero-title');
+const desc=document.querySelector('#hero-desc');
+const cta=document.querySelector('#hero-link');
+const caption=document.querySelector('#hero-caption');
+const count=document.querySelector('#slide-count');
 const toggle=document.querySelector('#toggle-slides');
-let paused=reducedMotion.matches, hovering=false, focused=false, visible=true, timer;
+const reducedMotion=window.matchMedia('(prefers-reduced-motion: reduce)');
+let current=0, paused=reducedMotion.matches, hovering=false, focused=false, visible=true, timer;
+const duration=8000;
+
+function showSlide(i, animate=false){
+ const next=(i+slides.length)%slides.length;
+ const changed=next!==current;
+ current=next;
+ const s=slides[current];
+ frames.forEach((frame,index)=>frame.classList.toggle('is-active',index===current));
+ tabs.forEach((tab,index)=>{
+   tab.classList.toggle('active',index===current);
+   tab.setAttribute('aria-pressed',String(index===current));
+ });
+ title.textContent=s.title;
+ desc.textContent=s.desc;
+ cta.href=s.link;
+ cta.textContent=s.cta;
+ caption.textContent=s.caption;
+ count.textContent=String(current+1).padStart(2,'0')+' / '+String(slides.length).padStart(2,'0');
+ if(animate&&changed&&!reducedMotion.matches&&typeof title.animate==='function'){
+  [title,desc,cta,caption].forEach((el,index)=>{
+   el.getAnimations().forEach(a=>a.cancel());
+   el.animate([{opacity:0,transform:'translateY(12px)'},{opacity:1,transform:'translateY(0)'}],{duration:620,delay:index*60,easing:'cubic-bezier(.22,.61,.36,1)',fill:'both'});
+  });
+ }
+}
 function updateToggle(){
  toggle.hidden=reducedMotion.matches;
  toggle.textContent=paused?'▶':'Ⅱ';
@@ -39,22 +51,37 @@ function updateToggle(){
 }
 function schedule(){
  clearTimeout(timer);
- if (!paused && !reducedMotion.matches && !hovering && !focused && visible && !document.hidden)
-  timer=setTimeout(()=>{showSlide(current+1,true);schedule();},8000);
+ const running=!paused&&!reducedMotion.matches&&!hovering&&!focused&&visible&&!document.hidden;
+ hero.classList.toggle('is-playing',running);
+ tabs.forEach(tab=>tab.classList.remove('timing'));
+ if(running){
+  // Restart the visual timer after a selection, hover or pause.
+  void tabs[current].offsetWidth;
+  tabs[current].classList.add('timing');
+  timer=setTimeout(()=>{showSlide(current+1,true);schedule();},duration);
+ }
 }
 function choose(i){showSlide(i,true);schedule();}
 document.querySelector('#prev').addEventListener('click',()=>choose(current-1));
 document.querySelector('#next').addEventListener('click',()=>choose(current+1));
-document.querySelectorAll('[data-slide]').forEach(btn=>btn.addEventListener('click',()=>choose(Number(btn.dataset.slide))));
+tabs.forEach(btn=>btn.addEventListener('click',()=>choose(Number(btn.dataset.slide))));
 toggle.addEventListener('click',()=>{paused=!paused;updateToggle();schedule();});
 hero.addEventListener('pointerenter',e=>{if(e.pointerType==='mouse'){hovering=true;schedule();}});
 hero.addEventListener('pointerleave',()=>{hovering=false;schedule();});
 hero.addEventListener('focusin',()=>{focused=true;schedule();});
 hero.addEventListener('focusout',e=>{focused=hero.contains(e.relatedTarget);schedule();});
+hero.addEventListener('keydown',e=>{
+ if(e.key==='ArrowLeft'||e.key==='ArrowRight'){e.preventDefault();choose(current+(e.key==='ArrowRight'?1:-1));}
+});
+let startX=0,startY=0;
+hero.querySelector('.hero-main').addEventListener('touchstart',e=>{startX=e.changedTouches[0].clientX;startY=e.changedTouches[0].clientY;},{passive:true});
+hero.querySelector('.hero-main').addEventListener('touchend',e=>{
+ const dx=e.changedTouches[0].clientX-startX,dy=e.changedTouches[0].clientY-startY;
+ if(Math.abs(dx)>65&&Math.abs(dx)>Math.abs(dy)*1.5)choose(current+(dx<0?1:-1));
+},{passive:true});
 document.addEventListener('visibilitychange',schedule);
-if ('IntersectionObserver' in window) new IntersectionObserver(([entry])=>{visible=entry.isIntersecting;schedule();},{threshold:0.2}).observe(hero);
+if('IntersectionObserver' in window)new IntersectionObserver(([entry])=>{visible=entry.isIntersecting;schedule();},{threshold:.2}).observe(hero);
 reducedMotion.addEventListener('change',()=>{paused=reducedMotion.matches;updateToggle();schedule();});
-slides.slice(1).forEach(slide=>{const preload=new Image();preload.src=slide.img;});
 showSlide(0);updateToggle();schedule();
 // Display full-size gallery photos in a native modal.
 const lightbox=document.querySelector('#lightbox');
