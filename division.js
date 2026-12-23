@@ -1,5 +1,5 @@
 // ============================================================
-// Business division page interactions
+// Shared inner-page interactions
 // Shared navigation, photograph gallery and footer.
 // ============================================================
 
@@ -31,9 +31,9 @@ document.querySelectorAll('[data-image]').forEach(btn => {
   });
 });
 
-document.querySelector('#close-gallery').addEventListener('click', () => lightbox.close());
+document.querySelector('#close-gallery')?.addEventListener('click', () => lightbox.close());
 
-lightbox.addEventListener('click', e => {
+lightbox?.addEventListener('click', e => {
   if (e.target === lightbox) {
     lightbox.close();
   }

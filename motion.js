@@ -23,6 +23,8 @@
     '.division-overview',
     '.detail-section > h2',
     '.detail-card',
+    '.about-registration',
+    '.executive-card',
     '.division-cta > div'
   ];
 
