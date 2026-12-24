@@ -1,202 +1,344 @@
 <!doctype html>
 <html lang="en">
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width,initial-scale=1">
-  <meta name="theme-color" content="#123c2b">
-  <meta name="description" content="Kpakayema Ventures Limited is a Nigerian company working across agriculture, construction, water resources, procurement, logistics, medical equipment, real estate and business consultancy.">
-  <meta name="robots" content="index,follow">
-  <title>Kpakayema Ventures Limited | Agriculture, Construction, Procurement &amp; More</title>
-  <link rel="icon" href="assets/logo.png">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css">
-</head>
-<body>
-  <div class="topline">
-    <div class="container top-inner">
-      <span>Abuja, Nigeria <i>•</i> RC 1302140</span>
-      <div><a href="tel:+2348058043889">+234 805 804 3889</a><a href="mailto:info@kpakayemaventureslimited.com">Email us</a></div>
-    </div>
-  </div>
-  <header class="site-header">
-    <div class="container nav-wrap">
-      <a class="brand" href="#home" aria-label="Kpakayema Ventures Limited home">
-        <img src="assets/logo.png" alt="Kpakayema Ventures Limited logo">
-        <span><strong>KPAKAYEMA</strong><small>VENTURES LIMITED</small></span>
-      </a>
-      <button class="menu-toggle" id="menu-toggle" aria-expanded="false" aria-controls="main-nav" aria-label="Open navigation">☰</button>
-      <nav id="main-nav" aria-label="Main navigation">
-        <a href="#home">Home</a><a href="#about">Company</a><a href="#businesses">Our businesses</a><a href="#partnerships">Partnerships</a><a class="nav-cta" href="#contact">Contact</a>
-      </nav>
-    </div>
-  </header>
-
-  <main>
-    <section class="hero" id="home">
-      <div class="hero-photo"><img src="assets/IMG-20261221-WA0115.jpg" alt="Agricultural field and farm operations"></div>
-      <div class="hero-shade"></div>
-      <div class="container hero-content">
-        <p class="kicker">NIGERIAN ENTERPRISE · BUILT ON PARTNERSHIP</p>
-        <h1>Building enterprise.<br><em>Creating lasting value.</em></h1>
-        <p class="hero-intro">A diversified Nigerian company delivering services across agriculture, infrastructure, procurement, logistics, healthcare equipment and business development.</p>
-        <div class="hero-actions"><a class="button button-orange" href="#businesses">Explore our businesses <span>↗</span></a><a class="button button-outline" href="#contact">Speak with our team</a></div>
-      </div>
-      <div class="hero-mark"><span>01</span><b>Local knowledge. International partnerships.</b></div>
-    </section>
-
-    <section class="stat-band">
-      <div class="container stats">
-        <div><strong>2015</strong><span>Year incorporated</span></div>
-        <div><strong>1302140</strong><span>Corporate registration number</span></div>
-        <div><strong>Abuja</strong><span>Head office · Nigeria</span></div>
-        <div><strong>Multi-sector</strong><span>Integrated business portfolio</span></div>
-      </div>
-    </section>
-
-    <section class="section about-section" id="about">
-      <div class="container two-col">
-        <div class="about-visual">
-          <img src="assets/IMG-20261221-WA0116.jpg" alt="Agricultural field activity">
-          <div class="visual-note"><span>RC 1302140</span><strong>Kpakayema<br>Ventures Limited</strong></div>
+  <!-- Page metadata and shared stylesheet -->
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <meta name="theme-color" content="#123c2b">
+    <meta name="description" content="Kpakayema Ventures Limited, a diversified Nigerian enterprise in agriculture, construction, procurement, logistics, consultancy and medical equipment.">
+    <title>Kpakayema Ventures Limited</title>
+    <link rel="icon" href="assets/logo.png">
+    <link rel="stylesheet" href="style.css">
+  </head>
+  <body>
+    <!-- Company registration and contact bar -->
+    <div class="topbar">
+      <div class="wrap">
+        <span>Abuja, Nigeria · RC 1302140</span>
+        <div>
+          <a href="tel:+2348058043889">+234 805 804 3889</a>
+          <a href="mailto:info@kpakayemaventuresltd.org">Email us</a>
         </div>
-        <div class="about-copy">
-          <p class="eyebrow">01 / THE COMPANY</p>
-          <h2>An indigenous company with a broad development focus.</h2>
-          <p class="standfirst">Kpakayema Ventures Limited was incorporated in Nigeria on 1 December 2015 to build a globally competitive indigenous company under strong Nigerian management and leadership.</p>
-          <p>The company brings together capabilities and commercial interests in construction, agriculture, civil and water resources, supply of goods, real estate, import and export, agribusiness and general trading. We aim to mobilise local and international resources to support productive enterprises and deliver dependable services.</p>
-          <div class="purpose-grid">
-            <article><span>OUR VISION</span><p>To develop world-class enterprises through strong Nigerian leadership, innovation and collaboration with local and international partners.</p></article>
-            <article><span>OUR MISSION</span><p>To provide goods and services to the agricultural and construction sectors using sound engineering and logistics practices, while protecting the environment and supporting innovation in agriculture.</p></article>
+      </div>
+    </div>
+
+    <!-- Header and responsive navigation -->
+    <header>
+      <div class="wrap nav">
+        <a class="brand" href="#home"><img src="assets/logo.png" alt="Kpakayema Ventures logo"><span><b>KPAKAYEMA</b><small>VENTURES LIMITED</small></span></a>
+        <button id="menu" aria-controls="navigation" aria-expanded="false" aria-label="Toggle navigation">☰</button>
+        <nav id="navigation">
+          <a href="#home">Home</a>
+          <a href="about.html">About us</a>
+          <a href="#businesses">Our businesses</a>
+          <a href="#gallery">Gallery</a>
+          <a class="btn" href="#contact">Contact us</a>
+        </nav>
+      </div>
+    </header>
+
+    <!-- Main page content -->
+    <main id="home">
+
+      <!-- Hero carousel: image frames, copy, controls and slide selectors -->
+      <section class="hero" aria-label="Featured businesses" aria-roledescription="carousel">
+        <div class="hero-main">
+          <!-- Carousel image frames -->
+          <div class="hero-image" aria-hidden="true">
+            <img class="hero-frame is-active" src="assets/IMG-20261221-WA0115.jpg" alt="" fetchpriority="high">
+            <img class="hero-frame" src="assets/IMG-20261221-WA0114.jpg" alt="" decoding="async">
+            <img class="hero-frame" src="assets/IMG-20261221-WA0116.jpg" alt="" decoding="async">
+          </div>
+
+          <!-- Featured headline and call to action -->
+          <div class="hero-copy">
+            <div class="eyebrow light">NIGERIAN ENTERPRISE · GLOBAL OUTLOOK</div>
+            <h1 id="hero-title">Growing possibilities.<br>Building futures.</h1>
+            <p id="hero-desc">Creating opportunities across agriculture, infrastructure, trade and commerce through Nigerian enterprise and international partnerships.</p>
+            <a class="btn orange" id="hero-link" href="#businesses">Explore our businesses</a>
+          </div>
+
+          <!-- Slide caption and playback controls -->
+          <div class="hero-bottom">
+            <div class="hero-caption" id="hero-caption">Agriculture &amp; agribusiness</div>
+            <div class="slide-controls">
+              <button id="prev" type="button" aria-label="Previous slide">‹</button>
+              <span id="slide-count" aria-live="off">01 / 03</span>
+              <button id="next" type="button" aria-label="Next slide">›</button>
+              <button id="toggle-slides" type="button" class="slide-toggle" aria-label="Pause slideshow" hidden>Ⅱ</button>
+            </div>
           </div>
         </div>
+
+        <!-- Manual slide selection -->
+        <div class="hero-tabs" aria-label="Select featured slide">
+          <button class="active" type="button" data-slide="0" aria-pressed="true"><img src="assets/IMG-20261221-WA0115.jpg" alt=""><span>Our enterprise</span></button>
+          <button type="button" data-slide="1" aria-pressed="false"><img src="assets/IMG-20261221-WA0114.jpg" alt=""><span>Agriculture &amp; industry</span></button>
+          <button type="button" data-slide="2" aria-pressed="false"><img src="assets/IMG-20261221-WA0116.jpg" alt=""><span>Trade &amp; partnerships</span></button>
+        </div>
+      </section>
+
+      <!-- Company facts -->
+      <section class="fact-strip">
+        <div class="wrap facts">
+          <div>
+            <strong>2015</strong>
+            <span>Year incorporated</span>
+          </div>
+          <div>
+            <strong>1302140</strong>
+            <span>CAC registration number</span>
+          </div>
+          <div>
+            <strong>Multi-sector</strong>
+            <span>Diversified business portfolio</span>
+          </div>
+          <div>
+            <strong>Abuja</strong>
+            <span>Head office, Nigeria</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- Company overview, mission and vision -->
+      <section class="section" id="about">
+        <div class="wrap about-grid">
+          <div class="about-photo">
+            <img src="assets/IMG-20261221-WA0116.jpg" alt="Agricultural visit and fresh tomato produce" loading="lazy">
+            <div class="photo-tag">Building relationships<br><strong>Beyond borders</strong></div>
+          </div>
+          <div class="about-text">
+            <p class="eyebrow">WHO WE ARE</p>
+            <h2>A diversified company.<br>One shared purpose.</h2>
+            <p class="lead">Kpakayema Ventures Limited is an indigenous Nigerian conglomerate incorporated on 1 December 2015.</p>
+            <p>We bring together expertise in agriculture, engineering, procurement, transportation, medical equipment and consulting. Our aim is to mobilise local and international resources to develop competitive enterprises and deliver value across the communities we serve.</p>
+            <div class="mission">
+              <div>
+                <h3>Our vision</h3>
+                <p>Develop world-class enterprises through strong Nigerian leadership, innovation and international collaboration.</p>
+              </div>
+              <div>
+                <h3>Our mission</h3>
+                <p>Deliver goods and services using industry best practices, protect the environment and create opportunities through science and technology.</p>
+              </div>
+            </div>
+            <a class="text-link" href="about.html">Learn more about us</a>
+          </div>
+        </div>
+      </section>
+
+      <!-- Business divisions -->
+      <section class="section businesses" id="businesses">
+        <div class="wrap">
+          <div class="section-head">
+            <div>
+              <p class="eyebrow">OUR BUSINESSES</p>
+              <h2>Delivering value across industries.</h2>
+            </div>
+            <p>From the field to the global marketplace, explore our core areas of operation.</p>
+          </div>
+
+          <!-- Business division cards -->
+          <div class="business-grid">
+            <article class="service">
+              <img src="assets/IMG-20261221-WA0115.jpg" alt="Agriculture & agro-inputs" loading="lazy">
+              <div>
+                <span class="sector">FOOD & AGRIBUSINESS</span>
+                <h3>Agriculture & agro-inputs</h3>
+                <p>Farm machinery, inputs, crop production, aquaculture and fertilizer.</p>
+                <a class="service-link" href="agriculture-agro-inputs.html">Explore this business</a>
+              </div>
+            </article>
+            <article class="service">
+              <img src="assets/IMG-20261221-WA0118.jpg" alt="Crop production" loading="lazy">
+              <div>
+                <span class="sector">CROP PRODUCTION</span>
+                <h3>Crop production</h3>
+                <p>Commercial crop production, greenhouse growing, seedlings, harvesting and market support.</p>
+                <a class="service-link" href="crop-production.html">Explore this business</a>
+              </div>
+            </article>
+            <article class="service">
+              <img src="assets/image3.jpg" alt="Fish farming" loading="lazy">
+              <div>
+                <span class="sector">AQUACULTURE</span>
+                <h3>Fish farming</h3>
+                <p>Fish production, aquaculture systems and support for local and wider markets.</p>
+                <a class="service-link" href="fish-farming.html">Explore this business</a>
+              </div>
+            </article>
+            <article class="service">
+              <img src="assets/IMG-20261221-WA0117.jpg" alt="Fertilizer & agro-chemicals" loading="lazy">
+              <div>
+                <span class="sector">AGRO-INPUTS</span>
+                <h3>Fertilizer & agro-chemicals</h3>
+                <p>Organic fertilizer, crop nutrition products, agro-chemicals and input distribution.</p>
+                <a class="service-link" href="fertilizer-agrochemicals.html">Explore this business</a>
+              </div>
+            </article>
+            <article class="service">
+              <img src="assets/IMG-20261221-WA0114.jpg" alt="Agricultural machinery" loading="lazy">
+              <div>
+                <span class="sector">FARM MECHANISATION</span>
+                <h3>Agricultural machinery</h3>
+                <p>Tractors, implements, irrigation systems, farm tools, parts and equipment sourcing.</p>
+                <a class="service-link" href="agricultural-machinery.html">Explore this business</a>
+              </div>
+            </article>
+            <article class="service">
+              <img src="assets/image4.jpg" alt="General goods procurement" loading="lazy">
+              <div>
+                <span class="sector">SUPPLY CHAIN</span>
+                <h3>General goods procurement</h3>
+                <p>Sourcing, purchasing, supplier coordination, inventory and delivery of goods.</p>
+                <a class="service-link" href="procurement-logistics.html">Explore this business</a>
+              </div>
+            </article>
+            <article class="service">
+              <img src="assets/image5.jpg" alt="Transportation & haulage" loading="lazy">
+              <div>
+                <span class="sector">TRANSPORT</span>
+                <h3>Transportation & haulage</h3>
+                <p>Goods transportation, container and equipment haulage, specialist cargo and truck rental.</p>
+                <a class="service-link" href="transportation-haulage.html">Explore this business</a>
+              </div>
+            </article>
+            <article class="service">
+              <img src="assets/image2.jpg" alt="Civil & water resources" loading="lazy">
+              <div>
+                <span class="sector">CIVIL ENGINEERING</span>
+                <h3>Civil & water resources</h3>
+                <p>Water supply, treatment, flood control, irrigation, drainage and civil works.</p>
+                <a class="service-link" href="civil-water-resources.html">Explore this business</a>
+              </div>
+            </article>
+            <article class="service">
+              <img src="assets/image3.jpg" alt="Borehole drilling" loading="lazy">
+              <div>
+                <span class="sector">WATER ACCESS</span>
+                <h3>Borehole drilling</h3>
+                <p>Site assessment, drilling, pump installation, groundwater assessment and maintenance.</p>
+                <a class="service-link" href="borehole-drilling.html">Explore this business</a>
+              </div>
+            </article>
+            <article class="service">
+              <img src="assets/image6.jpg" alt="Rural electrification" loading="lazy">
+              <div>
+                <span class="sector">ENERGY ACCESS</span>
+                <h3>Rural electrification</h3>
+                <p>Electrical equipment supply and project coordination for rural power access.</p>
+                <a class="service-link" href="rural-electrification.html">Explore this business</a>
+              </div>
+            </article>
+            <article class="service">
+              <img src="assets/medical-equipment.webp" alt="Medical equipment supply" loading="lazy">
+              <div>
+                <span class="sector">HEALTHCARE EQUIPMENT</span>
+                <h3>Medical equipment supply</h3>
+                <p>Medical equipment sourcing, installation coordination, maintenance and facility support.</p>
+                <a class="service-link" href="medical-equipment-support.html">Explore this business</a>
+              </div>
+            </article>
+            <article class="service">
+              <img src="assets/IMG-20261221-WA0113.jpg" alt="Consulting services" loading="lazy">
+              <div>
+                <span class="sector">BUSINESS ADVISORY</span>
+                <h3>Consulting services</h3>
+                <p>Investment consulting, project development, business planning and partner sourcing.</p>
+                <a class="service-link" href="trade-consultancy.html">Explore this business</a>
+              </div>
+            </article>
+            <article class="service">
+              <img src="assets/image9.jpg" alt="Real estate services" loading="lazy">
+              <div>
+                <span class="sector">PROPERTY</span>
+                <h3>Real estate services</h3>
+                <p>Property sales, rentals, management, valuation and real estate advisory.</p>
+                <a class="service-link" href="real-estate.html">Explore this business</a>
+              </div>
+            </article>
+            <article class="service">
+              <img src="assets/image2.jpg" alt="General construction" loading="lazy">
+              <div>
+                <span class="sector">BUILT ENVIRONMENT</span>
+                <h3>General construction</h3>
+                <p>Residential, commercial and industrial construction, roads, bridges and renovation.</p>
+                <a class="service-link" href="general-construction.html">Explore this business</a>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- Company activity gallery -->
+      <section class="section gallery" id="gallery">
+        <div class="wrap">
+          <div class="section-head">
+            <div>
+              <p class="eyebrow">IN THE FIELD</p>
+              <h2>Our activities in pictures.</h2>
+            </div>
+            <p>Photographs from agricultural operations, field inspections and company activities.</p>
+          </div>
+          <div class="gallery-grid" id="gallery-grid">
+            <button data-image="assets/IMG-20261221-WA0114.jpg" data-caption="Farm mechanisation"><img src="assets/IMG-20261221-WA0114.jpg" alt="Tractor on farmland" loading="lazy"><span>Farm mechanisation</span></button>
+            <button data-image="assets/IMG-20261221-WA0113.jpg" data-caption="Field visit"><img src="assets/IMG-20261221-WA0113.jpg" alt="Group discussing a field site" loading="lazy"><span>Field visit</span></button>
+            <button data-image="assets/IMG-20261221-WA0117.jpg" data-caption="Irrigation and cultivation"><img src="assets/IMG-20261221-WA0117.jpg" alt="Inspection of drip irrigation lines" loading="lazy"><span>Irrigation and cultivation</span></button>
+            <button data-image="assets/IMG-20261221-WA0118.jpg" data-caption="Greenhouse tomatoes"><img src="assets/IMG-20261221-WA0118.jpg" alt="Tomato greenhouse visit" loading="lazy"><span>Greenhouse tomatoes</span></button>
+            <button data-image="assets/IMG-20261221-WA0119.jpg" data-caption="Crop inspection"><img src="assets/IMG-20261221-WA0119.jpg" alt="Crop inspection in a vegetable field" loading="lazy"><span>Crop inspection</span></button>
+            <button data-image="assets/IMG-20261221-WA0116.jpg" data-caption="Agricultural collaboration"><img src="assets/IMG-20261221-WA0116.jpg" alt="Fresh tomato produce in a greenhouse" loading="lazy"><span>Agricultural collaboration</span></button>
+          </div>
+        </div>
+      </section>
+
+      <!-- Contact and partnership enquiries -->
+      <section class="contact" id="contact">
+        <div class="wrap contact-grid">
+          <div>
+            <p class="eyebrow light">GET IN TOUCH</p>
+            <h2>Let's build something together.</h2>
+            <p>Speak with our team about services, business opportunities and partnerships.</p>
+            <a class="btn orange" href="mailto:info@kpakayemaventuresltd.org">Email our team</a>
+          </div>
+          <div class="contact-details">
+            <div>
+              <h3>Head office</h3>
+              <p>Block A, Suite 19, POWA Plaza, Nyanya, FCT Abuja, Nigeria</p>
+              <p>P.O. Box 2362, Area 10, Garki, Abuja</p>
+            </div>
+            <div>
+              <h3>Telephone</h3>
+              <a href="tel:+2348058043889">+234 805 804 3889</a>
+              <a href="tel:+2348143553481">+234 814 355 3481</a>
+            </div>
+            <div>
+              <h3>Email</h3>
+              <a href="mailto:info@kpakayemaventuresltd.org">info@kpakayemaventuresltd.org</a>
+              <a href="mailto:kpakayemaventureslimited@gmail.com">kpakayemaventureslimited@gmail.com</a>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Site footer -->
+    <footer>
+      <div class="wrap">
+        <a class="brand footer-brand" href="#home"><img src="assets/logo.png" alt=""><span><b>KPAKAYEMA</b><small>VENTURES LIMITED</small></span></a>
+        <p>© <span id="year">2026</span> Kpakayema Ventures Limited. RC 1302140.</p>
+        <a href="#home">Back to top</a>
       </div>
-    </section>
+    </footer>
 
-    <section class="section business-section" id="businesses">
-      <div class="container">
-        <div class="section-heading">
-          <div><p class="eyebrow">02 / WHAT WE DO</p><h2>Our business divisions</h2></div>
-          <p>Explore the services and areas of operation presented in the company profile.</p>
-        </div>
-        <div class="business-grid">
-          <a class="business-card" href="#procurement"><img src="assets/image4.jpg" alt="Commercial haulage truck"><div><span>01 · SUPPLY CHAIN</span><h3>General Goods Procurement</h3><p>Sourcing, purchasing, inventory support, warehousing and delivery of goods and equipment.</p><b>Explore services ↗</b></div></a>
-          <a class="business-card" href="#transport"><img src="assets/image5.jpg" alt="Construction materials haulage"><div><span>02 · TRANSPORT</span><h3>Transportation &amp; Haulage</h3><p>Goods transportation, equipment and container haulage, specialist cargo and truck rental.</p><b>Explore services ↗</b></div></a>
-          <a class="business-card" href="#construction"><img src="assets/image2.jpg" alt="Civil engineering construction work"><div><span>03 · INFRASTRUCTURE</span><h3>Civil &amp; Water Resources</h3><p>Water supply, treatment, flood control, irrigation and drainage systems.</p><b>Explore services ↗</b></div></a>
-          <a class="business-card" href="#borehole"><img src="assets/image3.jpg" alt="Borehole drilling operation"><div><span>04 · WATER ACCESS</span><h3>Borehole Drilling</h3><p>Site assessment, drilling, pump installation, exploratory drilling and well maintenance.</p><b>Explore services ↗</b></div></a>
-          <a class="business-card" href="#electrification"><img src="assets/image6.jpg" alt="Rural power infrastructure"><div><span>05 · ENERGY</span><h3>Rural Electrification</h3><p>Energy access solutions, electrical equipment procurement and installation partnerships.</p><b>Explore services ↗</b></div></a>
-          <a class="business-card" href="#medical"><img src="assets/medical-equipment.webp" alt="Medical equipment and hospital supplies"><div><span>06 · HEALTHCARE</span><h3>Medical Equipment Supply</h3><p>Medical equipment sourcing, installation, maintenance and facility support.</p><b>Explore services ↗</b></div></a>
-          <a class="business-card" href="#consulting"><img src="assets/IMG-20261221-WA0113.jpg" alt="Business and project discussion"><div><span>07 · ADVISORY</span><h3>Consulting Services</h3><p>Investment, project development, business planning and technical partner sourcing.</p><b>Explore services ↗</b></div></a>
-          <a class="business-card" href="#real-estate"><img src="assets/image9.jpg" alt="Building and property development"><div><span>08 · PROPERTY</span><h3>Real Estate &amp; General Construction</h3><p>Residential and commercial property services, building construction and project management.</p><b>Explore services ↗</b></div></a>
-          <a class="business-card" href="#agriculture"><img src="assets/IMG-20261221-WA0118.jpg" alt="Greenhouse crop production"><div><span>09 · AGRIBUSINESS</span><h3>Agriculture &amp; Agro-inputs</h3><p>Farm machinery, crop production, seedlings, fertilizers and agro-chemical products.</p><b>Explore services ↗</b></div></a>
-        </div>
-      </div>
-    </section>
+    <!-- Accessible photograph lightbox -->
+    <dialog id="lightbox">
+      <button id="close-gallery" aria-label="Close image">×</button>
+      <img id="large-image" alt="">
+      <p id="image-caption"></p>
+    </dialog>
 
-    <section class="section detail-section" id="procurement">
-      <div class="container detail-layout"><div class="detail-image"><img src="assets/image4.jpg" alt="Goods transportation and procurement"></div><div class="detail-copy"><p class="eyebrow">03 / PROCUREMENT</p><h2>General goods procurement services</h2><p class="standfirst">Integrated procurement and supply-chain services designed to help clients source goods, equipment and spare parts efficiently.</p><p>Our supplier network supports sourcing from manufacturers and suppliers, with logistics coordination from supplier warehouse to end user.</p><ul class="check-list"><li>Industrial machinery and equipment</li><li>Electrical and electronic components</li><li>Medical equipment and supplies</li><li>IT hardware and software</li><li>Construction materials and equipment</li><li>Inventory management, warehousing and storage</li><li>Road, air and sea transportation coordination</li></ul></div></div>
-    </section>
-
-    <section class="section tinted" id="transport">
-      <div class="container detail-layout reverse"><div class="detail-image"><img src="assets/image5.jpg" alt="Truck and construction materials"></div><div class="detail-copy"><p class="eyebrow">04 / TRANSPORTATION</p><h2>Haulage and transportation</h2><p class="standfirst">Transportation of goods across Nigeria, supporting businesses and projects that depend on safe and timely delivery.</p><p>The company profile describes haulage services for a range of cargo and truck rental for short-term and ongoing requirements.</p><div class="tag-list"><span>Sand &amp; gravel</span><span>Heavy equipment</span><span>Containers</span><span>Oversized loads</span><span>Refrigerated goods</span><span>Regulated hazardous cargo</span><span>Truck rental</span></div><p class="small-note">Specialist cargo movements are subject to applicable permits, safety requirements and operating capability.</p></div></div>
-    </section>
-
-    <section class="section" id="construction">
-      <div class="container detail-layout"><div class="detail-image"><img src="assets/image2.jpg" alt="Civil construction and water infrastructure"></div><div class="detail-copy"><p class="eyebrow">05 / CIVIL &amp; WATER RESOURCES</p><h2>Infrastructure for communities and industry</h2><p class="standfirst">Civil and water resources construction supported by engineering, technical and project coordination capabilities.</p><ul class="check-list"><li>Water supply and treatment systems</li><li>Flood control and management systems</li><li>Irrigation and drainage systems</li><li>Infrastructure and civil engineering works</li><li>Industrial foundations, electrical works, pipefitting and fabrication</li><li>Project planning, quality, safety and environmental coordination</li></ul></div></div>
-    </section>
-
-    <section class="section tinted" id="borehole">
-      <div class="container detail-layout reverse"><div class="detail-image"><img src="assets/image3.jpg" alt="Borehole drilling equipment"></div><div class="detail-copy"><p class="eyebrow">06 / BOREHOLE DRILLING</p><h2>Water access through drilling and engineering</h2><p class="standfirst">Borehole and well drilling solutions for residential, commercial, industrial, agricultural and public water supply needs.</p><ul class="check-list"><li>Site assessment considering geology and hydrology</li><li>Drilling operations and exploratory drilling</li><li>Submersible, jet and hand pump installation</li><li>Groundwater assessment and aquifer identification</li><li>Well inspection, cleaning, repair and maintenance</li><li>Water treatment plant and borehole equipment support</li></ul></div></div>
-    </section>
-
-    <section class="section" id="electrification">
-      <div class="container detail-layout"><div class="detail-image"><img src="assets/image6.jpg" alt="Electricity infrastructure serving a rural community"></div><div class="detail-copy"><p class="eyebrow">07 / ENERGY ACCESS</p><h2>Rural electrification</h2><p class="standfirst">Working with communities, public institutions and technical partners to support reliable and affordable electricity access.</p><p>The company profile describes collaboration with specialist companies on electrical equipment supply and energy infrastructure, including solar panels and gas-based power solutions.</p><ul class="check-list"><li>Procurement and supply of electrical fittings and appliances</li><li>Solar energy solutions</li><li>Power generation project partnerships</li><li>Technical coordination for installation projects</li><li>Community-focused energy access initiatives</li></ul></div></div>
-    </section>
-
-    <section class="section tinted" id="medical">
-      <div class="container detail-layout reverse"><div class="detail-image contain-image"><img src="assets/medical-equipment.webp" alt="Examples of hospital and medical equipment"></div><div class="detail-copy"><p class="eyebrow">08 / MEDICAL EQUIPMENT</p><h2>Medical equipment supply unit</h2><p class="standfirst">Sourcing and supply of medical equipment and supplies for healthcare facilities and professionals.</p><ul class="check-list"><li>Surgical equipment and operating theatre supplies</li><li>Hospital beds, wheelchairs, stretchers and medical furniture</li><li>Laboratory equipment and instruments</li><li>X-ray, radiography and ultrasound systems</li><li>Patient monitoring equipment, ventilators and infusion pumps</li><li>Rehabilitation equipment and walking aids</li><li>Tender management and supplier qualification</li><li>Installation, maintenance, training, warranty and repair coordination</li><li>Healthcare facility support and quality assurance</li></ul><p class="small-note">Equipment selection, supply and installation are subject to technical specifications and applicable regulatory requirements.</p></div></div>
-    </section>
-
-    <section class="section" id="consulting">
-      <div class="container">
-        <div class="section-heading"><div><p class="eyebrow">09 / BUSINESS ADVISORY</p><h2>Consulting services</h2></div><p>Strategic and project advisory support for institutions, private investors, companies and development organisations.</p></div>
-        <div class="service-grid">
-          <article><span>01</span><h3>Investment consulting</h3><p>Advisory support on investment opportunities, strategies, risk considerations and development planning.</p></article>
-          <article><span>02</span><h3>Project development</h3><p>Project proposals, business plans, feasibility considerations and implementation partner coordination.</p></article>
-          <article><span>03</span><h3>Financial &amp; technical partners</h3><p>Building networks and supporting discussions with potential financiers, technical partners and development agencies.</p></article>
-          <article><span>04</span><h3>Agricultural development</h3><p>Consultancy support for agricultural projects, commercial farming and market development.</p></article>
-          <article><span>05</span><h3>Enterprise development</h3><p>Guidance for company setup, industry development, operational planning and business growth.</p></article>
-          <article><span>06</span><h3>Institutional advisory</h3><p>Support for public institutions, communities, associations, cooperatives and private sector organisations.</p></article>
-        </div>
-        <div class="project-note"><strong>Project experience described in the company profile</strong><p>The profile records agricultural consultancy and project proposal work in Sierra Leone, Liberia, Côte d’Ivoire, Senegal and the Republic of Guinea. It includes work relating to agricultural development projects and funding proposals. Project dates and descriptions are presented in the source company profile.</p></div>
-      </div>
-    </section>
-
-    <section class="section tinted" id="real-estate">
-      <div class="container">
-        <div class="section-heading"><div><p class="eyebrow">10 / PROPERTY &amp; CONSTRUCTION</p><h2>Real estate and general construction</h2></div><p>Residential, commercial and advisory services, alongside construction and project delivery support.</p></div>
-        <div class="split-cards">
-          <article><h3>Residential &amp; commercial property</h3><ul class="check-list"><li>Property sales and acquisition support</li><li>Property rentals and leasing</li><li>Residential and commercial property management</li><li>Property valuation</li><li>Transaction coordination and due diligence support</li></ul></article>
-          <article><h3>Real estate &amp; development consultancy</h3><ul class="check-list"><li>Real estate investment advice</li><li>Market trends analysis</li><li>Property development guidance</li><li>Company setup and industry development</li><li>Farmland setup and management advice</li><li>Educational institution setup advisory</li></ul></article>
-          <article><h3>General construction</h3><ul class="check-list"><li>Residential, commercial and industrial building construction</li><li>Roads, bridges and civil engineering works</li><li>Water treatment plant construction</li><li>Renovation and remodelling</li><li>Construction project management</li></ul></article>
-        </div>
-      </div>
-    </section>
-
-    <section class="section agriculture-section" id="agriculture">
-      <div class="container">
-        <div class="section-heading"><div><p class="eyebrow">11 / AGRICULTURE</p><h2>Agriculture and agro-inputs</h2></div><p>Supporting farmers and agribusinesses with agricultural machinery, inputs, production and supply-chain services.</p></div>
-        <div class="agri-intro"><img src="assets/IMG-20261221-WA0118.jpg" alt="Greenhouse crop production"><div><h3>Machinery, equipment and farm inputs</h3><p>The company profile identifies heavy-duty tractors, agricultural equipment, irrigation systems, farm tools, fertilizers, crop nutrition products and other agro-allied machinery as key areas of supply.</p></div></div>
-        <div class="subdivision-grid">
-          <article id="crop-production"><div class="sub-number">A</div><h3>Crop production</h3><p>Commercial crop production for local and international markets, with emphasis on sustainable practices and tailored farm support.</p><ul class="check-list"><li>Seedlings for vegetables, fruits and grains</li><li>Commercial production of peppers, tomatoes, cucumbers and other crops</li><li>Land preparation, planting, crop maintenance and harvesting</li><li>Greenhouse and irrigation technologies</li><li>Seed cleaning, grading and packaging</li><li>Crop monitoring, farmer training, market access and logistics support</li></ul></article>
-          <article><div class="sub-number">B</div><h3>Fish farming</h3><p>Aquaculture activities including fish farming for local and wider markets, with the profile referencing tilapia and catfish production and water-conscious systems.</p></article>
-          <article id="fertilizer"><div class="sub-number">C</div><h3>Fertilizer &amp; agro-chemicals</h3><p>Organic fertilizer production and distribution, alongside fertilizer and agro-chemical products for crop production.</p><ul class="check-list"><li>Organic fertilizer and compost inputs</li><li>Manure-based fertilizer production</li><li>Fertilizer processing, granulation and packaging</li><li>Supply-chain support for NPK fertilizer and improved seedlings</li><li>Partnership development for local fertilizer manufacturing</li></ul></article>
-        </div>
-      </div>
-    </section>
-
-    <section class="section prospects-section" id="prospects">
-      <div class="container prospects-grid"><div><p class="eyebrow">12 / GROWTH &amp; DEVELOPMENT</p><h2>Our prospects</h2><p class="standfirst">The company profile identifies the establishment of local fertilizer manufacturing capacity in Nigeria as a strategic development prospect.</p><p>The stated objective is to work with technical and investment partners, build local know-how, source inputs not readily available locally and support staff training connected to fertilizer plant development.</p></div><div class="prospect-panel"><h3>Partnership priorities</h3><ul class="check-list"><li>Technical collaboration for fertilizer production</li><li>Local sourcing and supply-chain development</li><li>Knowledge transfer and technical training</li><li>Support for agricultural productivity and food security</li></ul></div></div>
-    </section>
-
-    <section class="section tinted" id="capability">
-      <div class="container capability-grid"><div><p class="eyebrow">13 / BUSINESS CAPABILITY</p><h2>Financial capability</h2></div><div><p>The company profile states that Kpakayema Ventures Limited maintains working capital and banking relationships and that its accounts have been satisfactorily operated. Detailed financial statements and bank references are not published on this website and may be provided through appropriate formal business channels.</p></div></div>
-    </section>
-
-    <section class="section partnership-section" id="partnerships">
-      <div class="container">
-        <div class="section-heading"><div><p class="eyebrow">14 / COLLABORATION</p><h2>Local &amp; international partnerships</h2></div><p>We work with local organisations and international suppliers and technical partners across our business areas.</p></div>
-        <h3 class="partner-heading">Local partners named in the company profile</h3>
-        <div class="partner-grid">
-          <article><h3>Association of Community Social Volunteers International</h3><p>Community development and collaboration across civil, water, agriculture, education and health initiatives.</p></article>
-          <article><h3>Top Field Energy Limited</h3><p>Construction, oil and gas consultancy, energy and related partnership activities.</p></article>
-          <article><h3>Freshland Group of Companies</h3><p>Oil and gas construction, real estate management and trading.</p></article>
-        </div>
-        <h3 class="partner-heading">International suppliers and technical partners named in the profile</h3>
-        <div class="partner-grid">
-          <article><h3>Agric Med</h3><p>Organic and agro-chemical products.</p></article>
-          <article><h3>Pistachio Research Station</h3><p>Fruit and vegetable research and farmer training.</p></article>
-          <article><h3>Case Agriculture</h3><p>Agricultural machinery, equipment, parts and service support.</p></article>
-          <article><h3>Aksu</h3><p>Spraying and disinfection machinery.</p></article>
-          <article><h3>Avagro</h3><p>Vegetable, potato and berry machinery and irrigation components.</p></article>
-          <article><h3>Med15</h3><p>Surgical instruments.</p></article>
-          <article><h3>Tiger Brother Co. Ltd</h3><p>Building materials, tiles and sanitary wares.</p></article>
-          <article><h3>Jinking Medical Technology</h3><p>Medical and dental equipment.</p></article>
-          <article><h3>Xiang Hua Medical Equipment</h3><p>Medical instruments, laboratory supplies and imaging equipment.</p></article>
-          <article><h3>Heyuexiang Medical Beds</h3><p>Hospital beds, stretchers, wheelchairs and related furniture.</p></article>
-          <article><h3>Muhu Construction Materials</h3><p>Construction materials, site production and laboratory training.</p></article>
-          <article><h3>Guangzhou Jieshihua Trading</h3><p>Construction-related trading and general trading.</p></article>
-        </div>
-        <p class="small-note">Partner names and descriptions are reproduced in summary form from the supplied company profile. Inclusion does not imply a current endorsement or guarantee of availability.</p>
-      </div>
-    </section>
-
-    <section class="contact-section" id="contact">
-      <div class="container contact-grid"><div><p class="eyebrow light">LET'S WORK TOGETHER</p><h2>Discuss your project with us.</h2><p>Contact Kpakayema Ventures Limited for enquiries about procurement, infrastructure, agriculture, medical equipment, property and consulting services.</p></div><div class="contact-card"><a href="tel:+2348058043889">+234 805 804 3889</a><a href="tel:+2348143553481">+234 814 355 3481</a><a href="mailto:info@kpakayemaventureslimited.com">info@kpakayemaventureslimited.com</a><a href="mailto:kpakayemaventureslimited@gmail.com">kpakayemaventureslimited@gmail.com</a><p>Block A, Suite 19, Powa Plaza,<br>Nyanya, FCT Abuja, Nigeria.</p><p>PO Box 2362, Area 10, Garki, Abuja.</p></div></div>
-    </section>
-  </main>
-  <footer><div class="container footer-inner"><a class="brand footer-brand" href="#home"><img src="assets/logo.png" alt=""><span><strong>KPAKAYEMA</strong><small>VENTURES LIMITED</small></span></a><p>© <span id="year">2026</span> Kpakayema Ventures Limited · RC 1302140</p><a href="#home">Back to top ↑</a></div></footer>
-  <script src="script.js"></script>
-</body>
+    <!-- Page interactions and motion scripts -->
+    <script src="script.js"></script>
+    <script src="motion.js"></script>
+  </body>
 </html>
