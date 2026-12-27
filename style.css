@@ -2738,3 +2738,38 @@ footer p,footer a:not(.brand){font-size:13px}
     position: absolute;
   }
 }
+
+
+/* Reusable executive portrait placeholder and photo treatment. */
+.executive-card {
+  display: grid;
+  grid-template-columns: 180px minmax(0, 1fr);
+  align-items: center;
+  gap: 28px;
+  padding: 22px;
+}
+.executive-photo {
+  width: 180px;
+  aspect-ratio: 5 / 6;
+  overflow: hidden;
+  border-radius: 16px;
+  background: #e7eee7;
+  border: 1px solid var(--line);
+}
+.executive-photo img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+@media (max-width: 760px) {
+  .executive-card {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 18px;
+    padding: 18px;
+  }
+  .executive-photo {
+    width: min(100%, 220px);
+    margin-inline: auto;
+  }
+}
