@@ -2602,3 +2602,117 @@ footer p,footer a:not(.brand){font-size:13px}
   .hero-copy > p,
   .hero-copy > .btn { animation: none !important; }
 }
+
+
+/* Desktop-specific homepage layout and visibility safeguards. */
+@media (min-width: 1001px) {
+  .hero {
+    width: min( calc(100% - 64px), 1440px );
+    margin: 28px auto 0;
+  }
+  .hero-main {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    height: clamp(600px, 43vw, 680px);
+    min-height: 600px;
+    overflow: hidden;
+    isolation: isolate;
+  }
+  .hero-image {
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    width: 100%;
+    height: 100%;
+    min-height: 0;
+  }
+  .hero-image .hero-frame {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+  }
+  .hero-copy {
+    display: flex;
+    flex: 1 1 auto;
+    width: min(64%, 820px);
+    min-height: 0;
+    justify-content: center;
+    padding: clamp(64px, 7vw, 104px);
+    background: transparent;
+  }
+  .hero-copy > .eyebrow,
+  .hero-copy > h1,
+  .hero-copy > p,
+  .hero-copy > .btn {
+    visibility: visible;
+    opacity: 1;
+  }
+  .hero h1 {
+    max-width: 760px;
+    font-size: clamp(54px, 5.2vw, 78px);
+    line-height: 1.02;
+  }
+  .hero-copy > p {
+    max-width: 590px;
+    font-size: 17px;
+  }
+  .hero-bottom {
+    position: absolute;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    min-height: 88px;
+    padding: 18px 42px 22px;
+    background: linear-gradient( transparent, rgba(5, 24, 16, .78) );
+  }
+  .hero-tabs {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 12px;
+    padding: 14px;
+    margin-top: 12px;
+    background: #eef2ed;
+  }
+  .hero-tabs button {
+    min-width: 0;
+    min-height: 92px;
+    justify-content: flex-start;
+    padding: 16px 20px;
+    gap: 16px;
+    border: 1px solid #dce5dc;
+    border-radius: 16px;
+    text-align: left;
+  }
+  .hero-tabs button img {
+    width: 68px;
+    height: 58px;
+    flex-basis: 68px;
+  }
+  .hero-tabs button span {
+    font-size: 15px;
+    line-height: 1.4;
+  }
+  .facts {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    align-items: stretch;
+    gap: 0;
+    padding-block: 30px;
+  }
+  .facts div {
+    min-width: 0;
+    padding: 12px 28px;
+  }
+  .facts strong {
+    display: block;
+    font-size: clamp(26px, 2.4vw, 36px);
+    overflow-wrap: anywhere;
+  }
+  .facts span {
+    display: block;
+    font-size: 14px;
+    line-height: 1.5;
+  }
+}
