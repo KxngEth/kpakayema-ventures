@@ -2409,3 +2409,196 @@ footer p,footer a:not(.brand){font-size:13px}
     width: 100%;
   }
 }
+
+
+/* Final responsive corrections: keep the hero readable and the home layout balanced. */
+@media (min-width: 761px) {
+  .hero-main {
+    display: flex;
+    flex-direction: column;
+    height: clamp(590px, 48vw, 650px);
+    min-height: 590px;
+  }
+  .hero-image {
+    position: absolute;
+    inset: 0;
+    height: 100%;
+    min-height: 0;
+  }
+  .hero-copy {
+    min-height: 0;
+    max-width: 760px;
+    padding: clamp(52px, 6vw, 86px);
+    justify-content: center;
+  }
+  .hero-bottom {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+  }
+  .hero-tabs {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  .facts {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 0;
+  }
+}
+
+@media (max-width: 760px) {
+  .hero {
+    width: calc(100% - 28px);
+    margin: 14px auto 20px;
+  }
+  .hero-main {
+    display: flex;
+    position: relative;
+    flex-direction: column;
+    height: auto;
+    min-height: 540px;
+    overflow: hidden;
+  }
+  .hero-image {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    min-height: 0;
+  }
+  .hero-image::after {
+    background: linear-gradient(0deg, rgba(4,24,15,.96) 0%, rgba(4,24,15,.78) 46%, rgba(4,24,15,.28) 100%);
+  }
+  .hero-copy {
+    display: flex;
+    flex: 1 0 auto;
+    position: relative;
+    z-index: 1;
+    justify-content: flex-end;
+    min-height: 440px;
+    max-width: none;
+    padding: 42px 24px 82px;
+    background: transparent;
+  }
+  .hero-copy > .eyebrow,
+  .hero-copy > h1,
+  .hero-copy > p,
+  .hero-copy > .btn {
+    display: block;
+    opacity: 1;
+    visibility: visible;
+    transform: none;
+    animation: none;
+  }
+  .hero-copy > h1 {
+    font-size: clamp(34px, 9vw, 46px);
+    line-height: 1.08;
+    margin: 8px 0 14px;
+  }
+  .hero-copy > p {
+    font-size: 14px;
+    line-height: 1.6;
+    margin-bottom: 20px;
+  }
+  .hero-bottom {
+    position: relative;
+    z-index: 2;
+    display: flex;
+    flex-wrap: nowrap;
+    justify-content: space-between;
+    gap: 8px;
+    padding: 12px 14px 16px;
+    background: var(--green);
+  }
+  .hero-caption {
+    max-width: 38%;
+    font-size: 11px;
+    line-height: 1.35;
+  }
+  .slide-controls {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    white-space: nowrap;
+  }
+  .slide-controls button,
+  .slide-controls .slide-toggle {
+    width: 34px;
+    height: 34px;
+    flex: 0 0 34px;
+  }
+  .hero-tabs {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 8px;
+    padding: 8px;
+    margin-top: 8px;
+  }
+  .hero-tabs button {
+    display: flex;
+    min-width: 0;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+    padding: 10px 6px;
+    text-align: center;
+    font-size: 11px;
+    line-height: 1.3;
+  }
+  .hero-tabs button img {
+    width: 48px;
+    height: 48px;
+    flex: 0 0 48px;
+    border-radius: 10px;
+  }
+  .hero-tabs button span {
+    min-height: 30px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow-wrap: anywhere;
+  }
+  .facts {
+    display: grid;
+    width: calc(100% - 28px);
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px 0;
+    padding: 16px;
+  }
+  .facts div {
+    min-width: 0;
+    padding: 12px 10px;
+  }
+  .facts div:nth-child(odd) {
+    border-left: 0;
+    padding-left: 0;
+  }
+  .facts strong {
+    font-size: clamp(20px, 6vw, 26px);
+    overflow-wrap: anywhere;
+  }
+  .facts span {
+    font-size: 12px;
+    line-height: 1.45;
+  }
+}
+
+@media (max-width: 380px) {
+  .hero-main { min-height: 570px; }
+  .hero-copy { min-height: 460px; padding-inline: 19px; }
+  .hero-caption { max-width: 34%; }
+  .slide-controls { gap: 4px; }
+  .slide-controls button,
+  .slide-controls .slide-toggle { width: 31px; height: 31px; flex-basis: 31px; }
+  .hero-tabs { gap: 5px; padding: 6px; }
+  .hero-tabs button { font-size: 10px; padding: 8px 4px; }
+  .hero-tabs button img { width: 42px; height: 42px; flex-basis: 42px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-copy > .eyebrow,
+  .hero-copy > h1,
+  .hero-copy > p,
+  .hero-copy > .btn { animation: none !important; }
+}
