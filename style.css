@@ -2716,3 +2716,25 @@ footer p,footer a:not(.brand){font-size:13px}
     line-height: 1.5;
   }
 }
+
+
+/* Keep the hero photograph in the visible stacking layer on every screen. */
+.hero-main {
+  background: transparent;
+}
+.hero-image {
+  z-index: 0;
+}
+.hero-copy {
+  position: relative;
+  z-index: 1;
+}
+.hero-bottom {
+  position: relative;
+  z-index: 2;
+}
+@media (min-width: 1001px) {
+  .hero-bottom {
+    position: absolute;
+  }
+}
