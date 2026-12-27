@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 720" role="img" aria-labelledby="title desc">
+  <title id="title">Executive portrait placeholder</title>
+  <desc id="desc">Neutral professional silhouette placeholder for an executive portrait.</desc>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#edf2ec"/>
+      <stop offset="1" stop-color="#dce7dd"/>
+    </linearGradient>
+  </defs>
+  <rect width="600" height="720" fill="url(#bg)"/>
+  <circle cx="300" cy="250" r="112" fill="#9eafa2"/>
+  <path d="M92 720c13-151 90-242 208-242s195 91 208 242" fill="#9eafa2"/>
+  <path d="M206 245c0-62 42-112 94-112s94 50 94 112" fill="none" stroke="#edf2ec" stroke-width="9" opacity=".55"/>
+  <text x="300" y="650" text-anchor="middle" font-family="Arial,sans-serif" font-size="22" letter-spacing="5" fill="#45634e">EXECUTIVE PORTRAIT</text>
+</svg>
