@@ -1,5 +1,5 @@
 import { randomUUID } from "node:crypto";
-import { readArticles, writeArticles, requireAdmin } from "../_lib/admin-auth.js";
+import { readArticles, writeArticles, requireAdmin, isSameOrigin } from "../_lib/admin-auth.js";
 
 function clean(value, max) { return String(value || "").trim().slice(0, max); }
 function slugify(value) {
@@ -19,6 +19,7 @@ function validArticle(input) {
 
 export default async function handler(req, res) {
   if (!requireAdmin(req, res)) return;
+  if (["POST", "PUT", "DELETE"].includes(req.method) && !isSameOrigin(req)) return res.status(403).json({ error: "Request rejected." });
   res.setHeader("Cache-Control", "no-store");
   try {
     const store = await readArticles();
