@@ -2882,3 +2882,74 @@ footer p,footer a:not(.brand){font-size:13px}
   .staff-card { grid-template-columns: 1fr; }
   .staff-card .executive-photo { width: 120px; }
 }
+
+
+/* Refined, scalable operational organogram */
+.org-chart {
+  margin-top: 30px;
+  padding: clamp(18px, 3vw, 32px);
+  border: 1px solid var(--line);
+  border-radius: 24px;
+  background: linear-gradient(145deg, #f8faf7, #eef4ef);
+  text-align: center;
+  overflow: hidden;
+}
+.org-chart h3 { margin: 0 0 6px; color: #183d2a; }
+.org-chart-intro { margin: 0 0 22px; color: #64786a; font-size: .94rem; }
+.org-chart-scroll {
+  overflow-x: auto;
+  padding: 8px 4px 16px;
+  scrollbar-width: thin;
+  scrollbar-color: #9aafa0 #e5ece6;
+  -webkit-overflow-scrolling: touch;
+}
+.org-chart-svg {
+  display: block;
+  width: 100%;
+  min-width: 760px;
+  height: auto;
+  margin: 0 auto;
+}
+.org-node rect {
+  fill: #fff;
+  stroke: #426c50;
+  stroke-width: 2.5;
+  filter: drop-shadow(0 4px 5px rgba(30, 67, 43, .08));
+}
+.org-node text {
+  fill: #244a32;
+  font-family: inherit;
+  font-size: 16px;
+  font-weight: 750;
+  text-anchor: middle;
+  dominant-baseline: middle;
+}
+.org-node-main rect { fill: #214f35; stroke: #214f35; }
+.org-node-main text { fill: #fff; font-size: 17px; letter-spacing: .3px; }
+.org-node-support rect { fill: #fff; stroke: #91a99a; }
+.org-node-support text { font-size: 14px; }
+.org-node-dept rect { fill: #e2eee4; stroke: #6f9878; }
+.org-node-dept text { font-size: 14px; }
+.org-support-units {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 12px;
+  margin: 10px auto 0;
+}
+.org-support-units span {
+  display: inline-flex;
+  padding: 10px 18px;
+  border: 1px solid #9bb5a0;
+  border-radius: 999px;
+  background: #fff;
+  color: #31563b;
+  font-size: .9rem;
+  font-weight: 700;
+}
+@media (max-width: 620px) {
+  .org-chart { padding: 18px 10px; border-radius: 18px; }
+  .org-chart-svg { min-width: 760px; }
+  .org-chart-scroll { margin-inline: -4px; }
+  .org-support-units { justify-content: flex-start; min-width: 760px; }
+}
