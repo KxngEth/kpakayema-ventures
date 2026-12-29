@@ -35,4 +35,3 @@ export default async function middleware(request) {
   return next();
 }
 
-export const config = { matcher: ["/admin", "/admin/:path*"] };
