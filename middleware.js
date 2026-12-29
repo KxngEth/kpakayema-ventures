@@ -5,7 +5,7 @@ const COOKIE_NAME = "kv_admin_session";
 function readCookie(request, name) {
   const raw = request.headers.get("cookie") || "";
   const entry = raw.split(";").map(v => v.trim()).find(v => v.startsWith(name + "="));
-  return entry ? decodeURIComponent(entry.slice(name.length + 1)) : "";
+  return entry ? entry.slice(name.length + 1) : "";
 }
 
 async function validSession(value) {
