@@ -28,7 +28,7 @@ export default async function handler(req, res) {
       const now = new Date().toISOString();
       const article = { id: randomUUID(), slug: slugify(fields.title) + "-" + Date.now().toString(36), ...fields, createdAt: now, updatedAt: now, publishedAt: fields.status === "published" ? now : null };
       const articles = [article, ...store.articles];
-      await writeArticles(articles, store.sha, store.cfg);
+      await writeArticles(articles);
       return res.status(201).json({ article });
     }
     if (req.method === "PUT") {
