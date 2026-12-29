@@ -2773,3 +2773,112 @@ footer p,footer a:not(.brand){font-size:13px}
     margin-inline: auto;
   }
 }
+
+
+/* Staff profiles and operational organogram */
+.leadership-subheading {
+  margin: 42px 0 20px;
+  font-size: clamp(1.35rem, 2.5vw, 1.8rem);
+}
+.leadership-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 22px;
+}
+.staff-card {
+  display: grid;
+  grid-template-columns: 132px minmax(0, 1fr);
+  align-items: start;
+  gap: 20px;
+  padding: 22px;
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  background: var(--surface, #fff);
+  box-shadow: 0 12px 34px rgba(18, 60, 43, .07);
+}
+.staff-card .executive-photo {
+  width: 132px;
+  aspect-ratio: 5 / 6;
+}
+.staff-card h4 {
+  margin: 0 0 5px;
+  font-size: 1.12rem;
+  line-height: 1.35;
+}
+.staff-card .executive-role {
+  margin: 0 0 12px;
+  color: var(--green, #245b40);
+  font-weight: 700;
+}
+.staff-card ul {
+  margin: 0;
+  padding-left: 18px;
+}
+.staff-card li {
+  margin: 0 0 7px;
+  line-height: 1.55;
+}
+.org-chart {
+  margin-top: 28px;
+  padding: 26px;
+  border: 1px solid var(--line);
+  border-radius: 22px;
+  background: #f7f9f6;
+  text-align: center;
+}
+.org-chart h3 {
+  margin: 0 0 22px;
+}
+.org-level {
+  display: flex;
+  justify-content: center;
+  position: relative;
+  padding: 10px 0;
+}
+.org-level span, .org-branches span {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 42px;
+  padding: 9px 14px;
+  border: 1.5px solid #315b43;
+  border-radius: 10px;
+  background: #fff;
+  color: #193b2a;
+  font-weight: 700;
+  text-align: center;
+}
+.org-level:not(:last-child)::after {
+  content: "";
+  position: absolute;
+  width: 2px;
+  height: 18px;
+  background: #8ca394;
+  bottom: -8px;
+  left: 50%;
+}
+.org-branches {
+  display: grid;
+  gap: 12px;
+  justify-content: center;
+  margin: 14px auto;
+}
+.org-branches.two { grid-template-columns: repeat(2, minmax(0, 1fr)); max-width: 620px; }
+.org-branches.three { grid-template-columns: repeat(3, minmax(0, 1fr)); max-width: 760px; }
+.org-branches.four { grid-template-columns: repeat(4, minmax(0, 1fr)); max-width: 900px; }
+@media (max-width: 900px) {
+  .leadership-grid { grid-template-columns: 1fr; }
+}
+@media (max-width: 620px) {
+  .staff-card { grid-template-columns: 96px minmax(0, 1fr); gap: 14px; padding: 15px; }
+  .staff-card .executive-photo { width: 96px; }
+  .org-chart { padding: 16px 10px; }
+  .org-branches.two, .org-branches.three, .org-branches.four {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .org-level span, .org-branches span { font-size: .78rem; padding: 8px 7px; }
+}
+@media (max-width: 390px) {
+  .staff-card { grid-template-columns: 1fr; }
+  .staff-card .executive-photo { width: 120px; }
+}
