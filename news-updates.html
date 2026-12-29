@@ -49,12 +49,13 @@
         <div class="news-categories" aria-label="News categories">
           <span>Company news</span><span>Projects</span><span>Events</span><span>Partnerships</span><span>Announcements</span>
         </div>
-        <div class="news-empty">
-          <div class="news-empty-icon" aria-hidden="true">✦</div>
-          <p class="eyebrow">STAY CONNECTED</p>
-          <h3>Our latest updates will appear here.</h3>
-          <p>We are preparing this space for reports on completed work, project milestones, business visits, partnerships and events hosted by the company. Please check back for updates.</p>
-          <a class="btn" href="mailto:info@kpakayemaventuresltd.org?subject=News%20and%20updates%20enquiry">Contact the company</a>
+        <div id="news-feed" class="news-feed" aria-live="polite">
+          <div class="news-empty">
+            <div class="news-empty-icon" aria-hidden="true">✦</div>
+            <p class="eyebrow">STAY CONNECTED</p>
+            <h3>Loading our latest updates…</h3>
+            <p>Company news, project reports, partnerships and hosted events will appear here when published.</p>
+          </div>
         </div>
       </div>
     </section>
@@ -71,5 +72,28 @@
   </footer>
   <script src="script.js"></script>
   <script src="motion.js"></script>
+<script>
+(async function loadPublishedNews(){
+  const feed=document.getElementById("news-feed");
+  const esc=value=>String(value??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+  try{
+    const response=await fetch("/api/news",{headers:{"Accept":"application/json"}});
+    if(!response.ok)throw new Error("Unable to load updates.");
+    const data=await response.json();
+    const items=Array.isArray(data.articles)?data.articles:[];
+    if(!items.length){
+      feed.innerHTML='<div class="news-empty"><div class="news-empty-icon" aria-hidden="true">✦</div><p class="eyebrow">STAY CONNECTED</p><h3>Our latest updates will appear here.</h3><p>We are preparing this space for reports on completed work, project milestones, business visits, partnerships and events hosted by the company. Please check back for updates.</p><a class="btn" href="mailto:info@kpakayemaventuresltd.org?subject=News%20and%20updates%20enquiry">Contact the company</a></div>';
+      return;
+    }
+    feed.innerHTML='<div class="news-grid">'+items.map(item=>{
+      const date=item.publishedAt?new Date(item.publishedAt).toLocaleDateString(undefined,{year:"numeric",month:"long",day:"numeric"}):"";
+      const image=item.imageUrl&&/^https:\/\//i.test(item.imageUrl)?'<img class="news-card-image" src="'+esc(item.imageUrl)+'" alt="'+esc(item.title)+'" loading="lazy">':"";
+      return '<article class="news-card">'+image+'<div class="news-card-body"><div class="news-card-meta"><span>'+esc(item.category)+'</span><time>'+esc(date)+'</time></div><h3>'+esc(item.title)+'</h3><p class="news-card-summary">'+esc(item.summary)+'</p><details class="news-card-details"><summary>Read update</summary><div class="news-card-content">'+esc(item.content).replace(/\n/g,"<br>")+'</div></details></div></article>';
+    }).join("")+'</div>';
+  }catch(error){
+    feed.innerHTML='<div class="news-empty"><h3>Updates are temporarily unavailable.</h3><p>Please check back shortly or contact the company.</p></div>';
+  }
+})();
+</script>
 </body>
 </html>
