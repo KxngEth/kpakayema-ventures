@@ -3145,3 +3145,33 @@ summary:focus-visible {
     transition: none !important;
   }
 }
+
+/* Business cards: remove the isolated fourth-card offset on narrow screens. */
+@media (min-width: 761px) {
+  .business-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    align-items: stretch;
+  }
+  .business-grid > .service,
+  .business-grid > .service:nth-child(4) {
+    grid-column: auto;
+    width: auto;
+    min-width: 0;
+  }
+}
+@media (max-width: 760px) {
+  .business-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    align-items: stretch;
+    width: 100%;
+  }
+  .business-grid > .service,
+  .business-grid > .service:nth-child(4) {
+    grid-column: 1 / -1;
+    width: 100%;
+    min-width: 0;
+    justify-self: stretch;
+  }
+}
