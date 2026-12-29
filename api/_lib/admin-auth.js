@@ -19,7 +19,7 @@ export function signSession(expiry) {
 export function hasValidSession(req) {
   const cookie = (req.headers.cookie || "").split(";").map(v => v.trim()).find(v => v.startsWith(COOKIE_NAME + "="));
   if (!cookie) return false;
-  const value = decodeURIComponent(cookie.slice(COOKIE_NAME.length + 1));
+  const value = cookie.slice(COOKIE_NAME.length + 1);
   const [expiryText, signature, extra] = value.split(".");
   const expiry = Number(expiryText);
   if (!expiryText || !signature || extra || !Number.isSafeInteger(expiry) || expiry <= Date.now()) return false;
