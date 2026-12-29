@@ -67,3 +67,11 @@ export async function writeArticles(articles) {
     cacheControlMaxAge: 60
   });
 }
+
+export function isSameOrigin(req) {
+  const origin = req.headers.origin;
+  const host = req.headers.host;
+  if (!origin || !host) return false;
+  try { return new URL(origin).host.toLowerCase() === String(host).toLowerCase(); }
+  catch { return false; }
+}
