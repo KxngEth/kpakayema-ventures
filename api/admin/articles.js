@@ -41,7 +41,7 @@ export default async function handler(req, res) {
       const now = new Date().toISOString();
       const article = { ...old, ...fields, updatedAt: now, publishedAt: fields.status === "published" ? (old.publishedAt || now) : null };
       const articles = [...store.articles]; articles[index] = article;
-      await writeArticles(articles, store.sha, store.cfg);
+      await writeArticles(articles);
       return res.status(200).json({ article });
     }
     if (req.method === "DELETE") {
