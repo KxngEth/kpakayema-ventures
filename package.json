@@ -1,0 +1,9 @@
+{
+  "name": "kpakayema-ventures-static-site",
+  "private": true,
+  "type": "module",
+  "dependencies": {
+    "@vercel/functions": "4.0.8",
+    "@vercel/blob": "^2.3.0"
+  }
+}

@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#123c2b">
+  <meta name="description" content="News, company announcements, project updates and events from Kpakayema Ventures Limited.">
+  <title>News &amp; Updates | Kpakayema Ventures Limited</title>
+  <link rel="icon" href="assets/logo.png">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="topbar">
+    <div class="wrap">
+      <span>Abuja, Nigeria · RC 1302140</span>
+      <div><a href="tel:+2348058043889">+234 805 804 3889</a><a href="mailto:info@kpakayemaventuresltd.org">Email us</a></div>
+    </div>
+  </div>
+  <header>
+    <div class="wrap nav">
+      <a class="brand" href="index.html#home"><img src="assets/logo.png" alt="Kpakayema Ventures logo"><span><b>KPAKAYEMA</b><small>VENTURES LIMITED</small></span></a>
+      <button id="menu" aria-controls="navigation" aria-expanded="false" aria-label="Toggle navigation">☰</button>
+      <nav id="navigation">
+        <a href="index.html#home">Home</a>
+        <a href="about.html">About us</a>
+        <details class="nav-dropdown"><summary>Our businesses <span aria-hidden="true">⌄</span></summary><div class="nav-dropdown-menu" aria-label="Business ventures"><a href="agriculture-agro-inputs.html">Agriculture &amp; agro-inputs</a><a href="crop-production.html">Crop production</a><a href="fish-farming.html">Fish farming</a><a href="fertilizer-agrochemicals.html">Fertilizer &amp; agro-chemicals</a><a href="agricultural-machinery.html">Agricultural machinery</a><a href="procurement-logistics.html">General goods procurement</a><a href="transportation-haulage.html">Transportation &amp; haulage</a><a href="civil-water-resources.html">Civil &amp; water resources</a><a href="borehole-drilling.html">Borehole drilling</a><a href="rural-electrification.html">Rural electrification</a><a href="medical-equipment-support.html">Medical equipment supply</a><a href="trade-consultancy.html">Consulting services</a><a href="real-estate.html">Real estate services</a><a href="general-construction.html">General construction</a></div></details>
+        <a href="index.html#gallery">Gallery</a>
+        <a href="management.html">Our management</a>
+        <a href="partners.html">Partners</a>
+        <a href="news-updates.html" aria-current="page">News &amp; Updates</a>
+        <a class="btn" href="index.html#contact">Contact us</a>
+      </nav>
+    </div>
+  </header>
+  <main>
+    <section class="news-hero">
+      <div class="wrap news-hero-inner">
+        <p class="eyebrow light">COMPANY JOURNAL</p>
+        <h1>News &amp; Updates</h1>
+        <p>Follow our latest activities, projects, partnerships, announcements and events hosted by Kpakayema Ventures Limited.</p>
+      </div>
+    </section>
+    <section class="section news-section">
+      <div class="wrap">
+        <div class="section-head news-section-head">
+          <div><p class="eyebrow">WHAT'S HAPPENING</p><h2>From our work and events.</h2></div>
+          <p>Company stories and updates will be shared here as they are published.</p>
+        </div>
+        <div class="news-categories" aria-label="News categories">
+          <span>Company news</span><span>Projects</span><span>Events</span><span>Partnerships</span><span>Announcements</span>
+        </div>
+        <div id="news-feed" class="news-feed" aria-live="polite">
+          <div class="news-empty">
+            <div class="news-empty-icon" aria-hidden="true">✦</div>
+            <p class="eyebrow">STAY CONNECTED</p>
+            <h3>Loading our latest updates…</h3>
+            <p>Company news, project reports, partnerships and hosted events will appear here when published.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+    <section class="news-contact">
+      <div class="wrap"><div><p class="eyebrow light">KEEP IN TOUCH</p><h2>Interested in our activities?</h2><p>Contact our team for information about our projects, events and partnership opportunities.</p></div><a class="btn orange" href="index.html#contact">Get in touch</a></div>
+    </section>
+  </main>
+  <footer>
+    <div class="wrap">
+      <a class="brand footer-brand" href="index.html#home"><img src="assets/logo.png" alt=""><span><b>KPAKAYEMA</b><small>VENTURES LIMITED</small></span></a>
+      <p>© <span id="year">2026</span> Kpakayema Ventures Limited. RC 1302140.</p>
+      <a href="#top">Back to top</a>
+    </div>
+  </footer>
+  <script src="script.js"></script>
+  <script src="motion.js"></script>
+<script>
+(async function loadPublishedNews(){
+  const feed=document.getElementById("news-feed");
+  const esc=value=>String(value??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+  try{
+    const response=await fetch("/api/news",{headers:{"Accept":"application/json"}});
+    if(!response.ok)throw new Error("Unable to load updates.");
+    const data=await response.json();
+    const items=Array.isArray(data.articles)?data.articles:[];
+    if(!items.length){
+      feed.innerHTML='<div class="news-empty"><div class="news-empty-icon" aria-hidden="true">✦</div><p class="eyebrow">STAY CONNECTED</p><h3>Our latest updates will appear here.</h3><p>We are preparing this space for reports on completed work, project milestones, business visits, partnerships and events hosted by the company. Please check back for updates.</p><a class="btn" href="mailto:info@kpakayemaventuresltd.org?subject=News%20and%20updates%20enquiry">Contact the company</a></div>';
+      return;
+    }
+    feed.innerHTML='<div class="news-grid">'+items.map(item=>{
+      const date=item.publishedAt?new Date(item.publishedAt).toLocaleDateString(undefined,{year:"numeric",month:"long",day:"numeric"}):"";
+      const image=item.imageUrl&&/^https:\/\//i.test(item.imageUrl)?'<img class="news-card-image" src="'+esc(item.imageUrl)+'" alt="'+esc(item.title)+'" loading="lazy">':"";
+      return '<article class="news-card">'+image+'<div class="news-card-body"><div class="news-card-meta"><span>'+esc(item.category)+'</span><time>'+esc(date)+'</time></div><h3>'+esc(item.title)+'</h3><p class="news-card-summary">'+esc(item.summary)+'</p><details class="news-card-details"><summary>Read update</summary><div class="news-card-content">'+esc(item.content).replace(/\n/g,"<br>")+'</div></details></div></article>';
+    }).join("")+'</div>';
+  }catch(error){
+    feed.innerHTML='<div class="news-empty"><h3>Updates are temporarily unavailable.</h3><p>Please check back shortly or contact the company.</p></div>';
+  }
+})();
+</script>
+</body>
+</html>
